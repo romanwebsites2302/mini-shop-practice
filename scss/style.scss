@@ -214,6 +214,14 @@ div[class*="__container"] {
     align-items: center;
     font-size: 22px;
     gap: 20px;
+    * {
+      transition: all 0.2s ease;
+      @media (hover: hover) {
+        &:hover {
+          opacity: 0.85;
+        }
+      }
+    }
   }
 
   // .header__settings
