@@ -10,10 +10,59 @@
   </head>
   <body class="body">
     <div class="wrapper">
-      <header class="header"></header>
+      <header class="header">
+        <div class="header__container">
+          <a href="#" class="header__logo logo">
+            <i class="fa-solid fa-bag-shopping logo__icon"></i>
+            <p class="logo__text">MiniShop</p>
+          </a>
+          <nav class="header__menu menu">
+            <ul class="menu__list">
+              <li class="menu__item">
+                <a href="#" class="menu__link">
+                  <i class="fa-solid fa-cart-shopping"></i>
+                  <p>Каталог</p>
+                </a>
+              </li>
+              <li class="menu__item">
+                <a href="#" class="menu__link">
+                  <i class="fa-regular fa-heart"></i>
+                  <p>Избранное</p>
+                </a>
+              </li>
+              <li class="menu__item">
+                <a href="#" class="menu__link">
+                  <i class="fa-solid fa-circle-info"></i>
+                  <p>О нас</p>
+                </a>
+              </li>
+            </ul>
+          </nav>
+          <div class="header__inner">
+            <div class="header__switch-theme">
+              <i class="fa-regular fa-sun header__theme"></i>
+              <i class="fa-solid fa-moon header__theme _active"></i>
+              <span></span>
+            </div>
+            <div class="header__right">
+              <button href="#" class="header__settings">
+                <i class="fa-solid fa-gear"></i>
+              </button>
+              <button class="header__cart">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span>2</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </header>
       <main class="main"></main>
       <footer class="footer"></footer>
     </div>
+    <script
+      src="https://kit.fontawesome.com/3e2f4d4c2e.js"
+      crossorigin="anonymous"
+    ></script>
     <script src="js/script.js"></script>
   </body>
 </html>
