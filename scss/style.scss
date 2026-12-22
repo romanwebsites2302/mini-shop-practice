@@ -70,6 +70,71 @@ div[class*="__container"] {
   // }
 }
 
+.logo {
+  font-size: 36px;
+  font-weight: 700;
+  display: flex;
+  gap: 10px;
+  &__icon {
+    color: #830cc4;
+  }
+}
+
+.menu {
+  // .menu__list
+
+  &__list {
+    display: flex;
+    height: 100%;
+    gap: 6px;
+  }
+
+  // .menu__item
+
+  &__item {
+    height: 100%;
+  }
+
+  // .menu__link
+
+  &__link {
+    font-size: 16px;
+    display: flex;
+    border-radius: 10px;
+    align-items: center;
+    height: 100%;
+    display: flex;
+    gap: 4px;
+    transition: all 0.2s ease;
+    padding: 5px 10px;
+
+    @media (hover: hover) {
+      &:hover {
+        color: #830cc4;
+        background-color: rgba($color: #830cc4, $alpha: 0.1);
+      }
+    }
+  }
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  background-color: #830cc4;
+  border-radius: 10px;
+  text-align: center;
+  color: #fff;
+  font-size: 14px;
+  transition: all 0.2s ease;
+  @media (hover: hover) {
+    &:hover {
+      opacity: 0.6;
+    }
+  }
+}
+
 /*-------------------------------------------------------------------------------------------
 --------------------------------------HEADER---------------------------------------------
 -------------------------------------------------------------------------------------------*/
@@ -176,49 +241,42 @@ div[class*="__container"] {
     }
   }
 }
-.logo {
-  font-size: 36px;
-  font-weight: 700;
-  display: flex;
-  gap: 10px;
-  &__icon {
-    color: #830cc4;
-  }
-}
 
-.menu {
-  // .menu__list
+/*-------------------------------------------------------------------------------------------
+--------------------------------------HERO---------------------------------------------
+-------------------------------------------------------------------------------------------*/
 
-  &__list {
-    display: flex;
-    height: 100%;
-    gap: 6px;
+.hero {
+  margin-top: 20px;
+  // .hero__container
+
+  &__inner {
+    padding: 30px;
+    border-radius: 15px;
+    background-color: #b993f161;
   }
 
-  // .menu__item
+  // .hero__titme
 
-  &__item {
-    height: 100%;
+  &__title {
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 10px;
   }
 
-  // .menu__link
+  // .hero__text
 
-  &__link {
-    font-size: 16px;
-    display: flex;
-    border-radius: 10px;
-    align-items: center;
-    height: 100%;
-    display: flex;
-    gap: 4px;
-    transition: all 0.2s ease;
-    padding: 5px 10px;
+  &__text {
+    font-size: 18px;
+    color: #3f294494;
+    margin-bottom: 20px;
+  }
 
-    @media (hover: hover) {
-      &:hover {
-        color: #830cc4;
-        background-color: rgba($color: #830cc4, $alpha: 0.1);
-      }
+  // .hero__button
+
+  &__button {
+    .button-arrow {
+      margin-left: 10px;
     }
   }
 }
