@@ -42,7 +42,7 @@ body {
 }
 
 div[class*=__container] {
-  max-width: 1200px;
+  max-width: 1400px;
   margin: 0 auto;
   padding: 0px 15px;
 }
@@ -401,6 +401,9 @@ div[class*=__container] {
 /*-------------------------------------------------------------------------------------------
 ------------------------------------CATALOG---------------------------------------------
 -------------------------------------------------------------------------------------------*/
+.catalog {
+  flex: 1 1 auto;
+}
 .catalog__header {
   display: flex;
   align-items: center;
@@ -441,4 +444,141 @@ div[class*=__container] {
 .card__price {
   font-size: 22px;
   font-weight: 500;
+}
+/*-------------------------------------------------------------------------------------------
+----------------------------------INNER-INNER---------------------------------------------
+-------------------------------------------------------------------------------------------*/
+.inner-inner {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+  padding-top: 20px;
+}
+
+/*-------------------------------------------------------------------------------------------
+------------------------------------FILTER---------------------------------------------
+-------------------------------------------------------------------------------------------*/
+.filter {
+  width: 240px;
+  display: flex;
+  flex-direction: column;
+  border-radius: 15px;
+  padding: 20px 15px;
+  background-color: #efefef;
+}
+.filter__title {
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+.filter__input {
+  position: relative;
+  margin-bottom: 20px;
+}
+.filter__input input {
+  background-color: #fff;
+  width: 100%;
+  height: 40px;
+  border-radius: 8px;
+  padding: 10px 10px 10px 40px;
+}
+.filter__input input::-moz-placeholder {
+  color: #7e7e7e;
+}
+.filter__input input::placeholder {
+  color: #7e7e7e;
+}
+.filter__input svg {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  left: 10px;
+  color: #7e7e7e;
+}
+.filter__categories {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid #d5d5d5;
+  margin-bottom: 15px;
+}
+.filter__category {
+  padding-left: 20px;
+  position: relative;
+  transition: font-weight 0.2s ease;
+}
+@media (hover: hover) {
+  .filter__category:hover {
+    color: #830cc4;
+  }
+}
+.filter__category:before, .filter__category:after {
+  position: absolute;
+  content: "";
+  top: 50%;
+  transform: translateY(-50%);
+  left: 0;
+  border-radius: 50%;
+}
+.filter__category:before {
+  width: 16px;
+  height: 16px;
+  background-color: #830cc4;
+  opacity: 0.4;
+}
+.filter__category:after {
+  width: 8px;
+  height: 8px;
+  background-color: #fff;
+  left: 4px;
+  transform: translateY(-50%) scale(0);
+  transition: all 0.2s ease;
+}
+.filter__category:has(input:checked) {
+  color: #830cc4;
+}
+.filter__category:has(input:checked)::before {
+  opacity: 1;
+}
+.filter__category:has(input:checked)::after {
+  transform: translateY(-50%) scale(1);
+}
+.filter__category input {
+  -moz-appearance: none;
+       appearance: none;
+  -webkit-appearance: none;
+}
+.filter__select {
+  width: 100%;
+  margin-bottom: 20px;
+}
+.filter__select select {
+  width: 100%;
+  height: 40px;
+  border-radius: 12px;
+  padding: 10px;
+}
+.filter__select svg {
+  right: 10px;
+}
+.filter__reset {
+  display: flex;
+  border: 1px #707070 solid;
+  width: 100%;
+  height: 40px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  transition: all 0.2s ease;
+}
+.filter__reset svg {
+  transition: all 0.2s ease;
+}
+@media (hover: hover) {
+  .filter__reset:hover {
+    background-color: #dedede;
+  }
+  .filter__reset:hover svg {
+    transform: rotate(180deg);
+  }
 }

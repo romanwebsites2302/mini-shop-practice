@@ -69,182 +69,244 @@
                 ></a>
               </div>
             </section>
-            <div class="body">
+            <div class="inner-inner">
               <asside class="filter">
-                <form action="#" name="filter"></form>
-                <section class="catalog">
-                  <div class="catalog__header">
-                    <div class="catalog__found">Найдено: 40 товаров</div>
-                    <div class="catalog__show">
-                      <div class="catalog__show-text">Показывать:</div>
-                      <div class="quantity-select">
-                        <select name="goods-quantity" id="goods-quantity">
-                          <option value="20" selected>20</option>
-                          <option value="40">40</option>
-                          <option value="60">60</option>
-                          <option value="80">80</option>
-                          <option value="100">100</option>
-                        </select>
-                        <i class="fa-solid fa-angle-down"></i>
-                      </div>
+                <form action="#" name="filter">
+                  <div class="filter__title">Поиск</div>
+                  <div class="filter__input">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input
+                      type="text"
+                      name="filter-text"
+                      placeholder="Поиск товаров..."
+                    />
+                  </div>
+                  <div class="filter__title">Категории</div>
+                  <div class="filter__categories">
+                    <label for="filter-all" class="filter__category">
+                      <input
+                        type="checkbox"
+                        name="filter-category"
+                        value="filter-all"
+                        id="filter-all"
+                        checked
+                      />
+                      Все категории
+                    </label>
+                    <label for="filter-phones" class="filter__category">
+                      <input
+                        type="checkbox"
+                        name="filter-category"
+                        value="filter-phones"
+                        id="filter-phones"
+                      />
+                      Телефоны
+                    </label>
+                    <label for="filter-laptops" class="filter__category">
+                      <input
+                        type="checkbox"
+                        name="filter-category"
+                        value="filter-laptops"
+                        id="filter-laptops"
+                      />
+                      Ноутбуки
+                    </label>
+                    <label for="filter-headphones" class="filter__category">
+                      <input
+                        type="checkbox"
+                        name="filter-category"
+                        value="filter-headphones"
+                        id="filter-headphones"
+                      />
+                      Наушники
+                    </label>
+                  </div>
+                  <div class="filter__title">Сортировка по цене</div>
+                  <div class="filter__select quantity-select">
+                    <select name="filter-sort" id="filter-sort">
+                      <option value="cheap" selected>Сначала дешевые</option>
+                      <option value="expensive">Сначала дорогие</option>
+                    </select>
+                    <i class="fa-solid fa-angle-down"></i>
+                  </div>
+                  <button type="reset" class="filter__reset">
+                    <i class="fa-solid fa-arrows-rotate"></i>
+                    <p>Сбросить фильтры</p>
+                  </button>
+                </form>
+              </asside>
+              <section class="catalog">
+                <div class="catalog__header">
+                  <div class="catalog__found">Найдено: 40 товаров</div>
+                  <div class="catalog__show">
+                    <div class="catalog__show-text">Показывать:</div>
+                    <div class="quantity-select">
+                      <select name="goods-quantity" id="goods-quantity">
+                        <option value="20" selected>20</option>
+                        <option value="40">40</option>
+                        <option value="60">60</option>
+                        <option value="80">80</option>
+                        <option value="100">100</option>
+                      </select>
+                      <i class="fa-solid fa-angle-down"></i>
                     </div>
                   </div>
-                  <div class="catalog__items">
-                    <article class="catalog__item card">
-                      <h3 class="card__title">IPhone 15</h3>
-                      <div class="card__price">$799</div>
-                      <button class="card__button button">
-                        <i class="fa-solid fa-cart-shopping"></i>
-                        <p>В корзину</p>
-                      </button>
-                    </article>
-                    <article class="catalog__item card">
-                      <h3 class="card__title">IPhone 15</h3>
-                      <div class="card__price">$799</div>
-                      <button class="card__button button">
-                        <i class="fa-solid fa-cart-shopping"></i>
-                        <p>В корзину</p>
-                      </button>
-                    </article>
-                    <article class="catalog__item card">
-                      <h3 class="card__title">IPhone 15</h3>
-                      <div class="card__price">$799</div>
-                      <button class="card__button button">
-                        <i class="fa-solid fa-cart-shopping"></i>
-                        <p>В корзину</p>
-                      </button>
-                    </article>
-                    <article class="catalog__item card">
-                      <h3 class="card__title">IPhone 15</h3>
-                      <div class="card__price">$799</div>
-                      <button class="card__button button">
-                        <i class="fa-solid fa-cart-shopping"></i>
-                        <p>В корзину</p>
-                      </button>
-                    </article>
-                    <article class="catalog__item card">
-                      <h3 class="card__title">IPhone 15</h3>
-                      <div class="card__price">$799</div>
-                      <button class="card__button button">
-                        <i class="fa-solid fa-cart-shopping"></i>
-                        <p>В корзину</p>
-                      </button>
-                    </article>
-                    <article class="catalog__item card">
-                      <h3 class="card__title">IPhone 15</h3>
-                      <div class="card__price">$799</div>
-                      <button class="card__button button">
-                        <i class="fa-solid fa-cart-shopping"></i>
-                        <p>В корзину</p>
-                      </button>
-                    </article>
-                    <article class="catalog__item card">
-                      <h3 class="card__title">IPhone 15</h3>
-                      <div class="card__price">$799</div>
-                      <button class="card__button button">
-                        <i class="fa-solid fa-cart-shopping"></i>
-                        <p>В корзину</p>
-                      </button>
-                    </article>
-                    <article class="catalog__item card">
-                      <h3 class="card__title">IPhone 15</h3>
-                      <div class="card__price">$799</div>
-                      <button class="card__button button">
-                        <i class="fa-solid fa-cart-shopping"></i>
-                        <p>В корзину</p>
-                      </button>
-                    </article>
-                    <article class="catalog__item card">
-                      <h3 class="card__title">IPhone 15</h3>
-                      <div class="card__price">$799</div>
-                      <button class="card__button button">
-                        <i class="fa-solid fa-cart-shopping"></i>
-                        <p>В корзину</p>
-                      </button>
-                    </article>
-                    <article class="catalog__item card">
-                      <h3 class="card__title">IPhone 15</h3>
-                      <div class="card__price">$799</div>
-                      <button class="card__button button">
-                        <i class="fa-solid fa-cart-shopping"></i>
-                        <p>В корзину</p>
-                      </button>
-                    </article>
-                    <article class="catalog__item card">
-                      <h3 class="card__title">IPhone 15</h3>
-                      <div class="card__price">$799</div>
-                      <button class="card__button button">
-                        <i class="fa-solid fa-cart-shopping"></i>
-                        <p>В корзину</p>
-                      </button>
-                    </article>
-                    <article class="catalog__item card">
-                      <h3 class="card__title">IPhone 15</h3>
-                      <div class="card__price">$799</div>
-                      <button class="card__button button">
-                        <i class="fa-solid fa-cart-shopping"></i>
-                        <p>В корзину</p>
-                      </button>
-                    </article>
-                    <article class="catalog__item card">
-                      <h3 class="card__title">IPhone 15</h3>
-                      <div class="card__price">$799</div>
-                      <button class="card__button button">
-                        <i class="fa-solid fa-cart-shopping"></i>
-                        <p>В корзину</p>
-                      </button>
-                    </article>
-                    <article class="catalog__item card">
-                      <h3 class="card__title">IPhone 15</h3>
-                      <div class="card__price">$799</div>
-                      <button class="card__button button">
-                        <i class="fa-solid fa-cart-shopping"></i>
-                        <p>В корзину</p>
-                      </button>
-                    </article>
-                    <article class="catalog__item card">
-                      <h3 class="card__title">IPhone 15</h3>
-                      <div class="card__price">$799</div>
-                      <button class="card__button button">
-                        <i class="fa-solid fa-cart-shopping"></i>
-                        <p>В корзину</p>
-                      </button>
-                    </article>
-                    <article class="catalog__item card">
-                      <h3 class="card__title">IPhone 15</h3>
-                      <div class="card__price">$799</div>
-                      <button class="card__button button">
-                        <i class="fa-solid fa-cart-shopping"></i>
-                        <p>В корзину</p>
-                      </button>
-                    </article>
-                    <article class="catalog__item card">
-                      <h3 class="card__title">IPhone 15</h3>
-                      <div class="card__price">$799</div>
-                      <button class="card__button button">
-                        <i class="fa-solid fa-cart-shopping"></i>
-                        <p>В корзину</p>
-                      </button>
-                    </article>
-                    <article class="catalog__item card">
-                      <h3 class="card__title">IPhone 15</h3>
-                      <div class="card__price">$799</div>
-                      <button class="card__button button">
-                        <i class="fa-solid fa-cart-shopping"></i>
-                        <p>В корзину</p>
-                      </button>
-                    </article>
-                    <article class="catalog__item card">
-                      <h3 class="card__title">IPhone 15</h3>
-                      <div class="card__price">$799</div>
-                      <button class="card__button button">
-                        <i class="fa-solid fa-cart-shopping"></i>
-                        <p>В корзину</p>
-                      </button>
-                    </article>
-                  </div>
-                </section>
-              </asside>
+                </div>
+                <div class="catalog__items">
+                  <article class="catalog__item card">
+                    <h3 class="card__title">IPhone 15</h3>
+                    <div class="card__price">$799</div>
+                    <button class="card__button button">
+                      <i class="fa-solid fa-cart-shopping"></i>
+                      <p>В корзину</p>
+                    </button>
+                  </article>
+                  <article class="catalog__item card">
+                    <h3 class="card__title">IPhone 15</h3>
+                    <div class="card__price">$799</div>
+                    <button class="card__button button">
+                      <i class="fa-solid fa-cart-shopping"></i>
+                      <p>В корзину</p>
+                    </button>
+                  </article>
+                  <article class="catalog__item card">
+                    <h3 class="card__title">IPhone 15</h3>
+                    <div class="card__price">$799</div>
+                    <button class="card__button button">
+                      <i class="fa-solid fa-cart-shopping"></i>
+                      <p>В корзину</p>
+                    </button>
+                  </article>
+                  <article class="catalog__item card">
+                    <h3 class="card__title">IPhone 15</h3>
+                    <div class="card__price">$799</div>
+                    <button class="card__button button">
+                      <i class="fa-solid fa-cart-shopping"></i>
+                      <p>В корзину</p>
+                    </button>
+                  </article>
+                  <article class="catalog__item card">
+                    <h3 class="card__title">IPhone 15</h3>
+                    <div class="card__price">$799</div>
+                    <button class="card__button button">
+                      <i class="fa-solid fa-cart-shopping"></i>
+                      <p>В корзину</p>
+                    </button>
+                  </article>
+                  <article class="catalog__item card">
+                    <h3 class="card__title">IPhone 15</h3>
+                    <div class="card__price">$799</div>
+                    <button class="card__button button">
+                      <i class="fa-solid fa-cart-shopping"></i>
+                      <p>В корзину</p>
+                    </button>
+                  </article>
+                  <article class="catalog__item card">
+                    <h3 class="card__title">IPhone 15</h3>
+                    <div class="card__price">$799</div>
+                    <button class="card__button button">
+                      <i class="fa-solid fa-cart-shopping"></i>
+                      <p>В корзину</p>
+                    </button>
+                  </article>
+                  <article class="catalog__item card">
+                    <h3 class="card__title">IPhone 15</h3>
+                    <div class="card__price">$799</div>
+                    <button class="card__button button">
+                      <i class="fa-solid fa-cart-shopping"></i>
+                      <p>В корзину</p>
+                    </button>
+                  </article>
+                  <article class="catalog__item card">
+                    <h3 class="card__title">IPhone 15</h3>
+                    <div class="card__price">$799</div>
+                    <button class="card__button button">
+                      <i class="fa-solid fa-cart-shopping"></i>
+                      <p>В корзину</p>
+                    </button>
+                  </article>
+                  <article class="catalog__item card">
+                    <h3 class="card__title">IPhone 15</h3>
+                    <div class="card__price">$799</div>
+                    <button class="card__button button">
+                      <i class="fa-solid fa-cart-shopping"></i>
+                      <p>В корзину</p>
+                    </button>
+                  </article>
+                  <article class="catalog__item card">
+                    <h3 class="card__title">IPhone 15</h3>
+                    <div class="card__price">$799</div>
+                    <button class="card__button button">
+                      <i class="fa-solid fa-cart-shopping"></i>
+                      <p>В корзину</p>
+                    </button>
+                  </article>
+                  <article class="catalog__item card">
+                    <h3 class="card__title">IPhone 15</h3>
+                    <div class="card__price">$799</div>
+                    <button class="card__button button">
+                      <i class="fa-solid fa-cart-shopping"></i>
+                      <p>В корзину</p>
+                    </button>
+                  </article>
+                  <article class="catalog__item card">
+                    <h3 class="card__title">IPhone 15</h3>
+                    <div class="card__price">$799</div>
+                    <button class="card__button button">
+                      <i class="fa-solid fa-cart-shopping"></i>
+                      <p>В корзину</p>
+                    </button>
+                  </article>
+                  <article class="catalog__item card">
+                    <h3 class="card__title">IPhone 15</h3>
+                    <div class="card__price">$799</div>
+                    <button class="card__button button">
+                      <i class="fa-solid fa-cart-shopping"></i>
+                      <p>В корзину</p>
+                    </button>
+                  </article>
+                  <article class="catalog__item card">
+                    <h3 class="card__title">IPhone 15</h3>
+                    <div class="card__price">$799</div>
+                    <button class="card__button button">
+                      <i class="fa-solid fa-cart-shopping"></i>
+                      <p>В корзину</p>
+                    </button>
+                  </article>
+                  <article class="catalog__item card">
+                    <h3 class="card__title">IPhone 15</h3>
+                    <div class="card__price">$799</div>
+                    <button class="card__button button">
+                      <i class="fa-solid fa-cart-shopping"></i>
+                      <p>В корзину</p>
+                    </button>
+                  </article>
+                  <article class="catalog__item card">
+                    <h3 class="card__title">IPhone 15</h3>
+                    <div class="card__price">$799</div>
+                    <button class="card__button button">
+                      <i class="fa-solid fa-cart-shopping"></i>
+                      <p>В корзину</p>
+                    </button>
+                  </article>
+                  <article class="catalog__item card">
+                    <h3 class="card__title">IPhone 15</h3>
+                    <div class="card__price">$799</div>
+                    <button class="card__button button">
+                      <i class="fa-solid fa-cart-shopping"></i>
+                      <p>В корзину</p>
+                    </button>
+                  </article>
+                  <article class="catalog__item card">
+                    <h3 class="card__title">IPhone 15</h3>
+                    <div class="card__price">$799</div>
+                    <button class="card__button button">
+                      <i class="fa-solid fa-cart-shopping"></i>
+                      <p>В корзину</p>
+                    </button>
+                  </article>
+                </div>
+              </section>
             </div>
           </div>
           <asside class="right-section">
@@ -347,3 +409,9 @@
     <script src="js/script.js"></script>
   </body>
 </html>
+
+<!-- 
+Изменил местоположение каталога в html
+Сделал чтобы каталог растягивался по всей ширине
+Сверстал фильтр
+-->
