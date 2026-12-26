@@ -49,7 +49,11 @@ body {
 }
 
 .main {
-  flex: 1 1 auto;
+}
+
+.main__container {
+  display: flex;
+  gap: 20px;
 }
 
 div[class*="__container"] {
@@ -141,6 +145,7 @@ div[class*="__container"] {
 
 .header {
   padding: 20px 0;
+  margin-bottom: 20px;
   border-bottom: 1px solid #efefef;
   // .header__container
 
@@ -255,7 +260,6 @@ div[class*="__container"] {
 -------------------------------------------------------------------------------------------*/
 
 .hero {
-  margin-top: 20px;
   // .hero__container
 
   &__inner {
@@ -286,5 +290,183 @@ div[class*="__container"] {
     .button-arrow {
       margin-left: 10px;
     }
+  }
+}
+
+/*-------------------------------------------------------------------------------------------
+-----------------------------------------INNER---------------------------------------------
+-------------------------------------------------------------------------------------------*/
+
+.inner {
+  flex: 1 1 auto;
+}
+
+/*-------------------------------------------------------------------------------------------
+-----------------------------------------CART---------------------------------------------
+-------------------------------------------------------------------------------------------*/
+
+.right-section {
+  // .right-section__cart
+
+  &__cart {
+    border-radius: 10px;
+    overflow: hidden;
+    background-color: #efefef;
+    min-width: 250px;
+    position: sticky;
+    top: 10px;
+  }
+}
+.cart {
+  &_inner {
+    background-color: #fff;
+    border-radius: 10px;
+    border: 1px #efefef solid;
+    padding: 0 20px 20px 20px;
+  }
+  // .cart__header
+
+  &__header {
+    padding: 10px;
+    display: flex;
+    font-size: 16px;
+    font-weight: 700;
+  }
+
+  // .cart__title
+
+  &__title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  // .cart__close
+
+  &__close {
+    margin-left: auto;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    @media (hover: hover) {
+      &:hover {
+        opacity: 0.5;
+      }
+    }
+  }
+
+  // .cart__items
+
+  &__items {
+    background-color: #fff;
+    margin-bottom: 15px;
+  }
+
+  // .cart__item
+
+  &__item {
+  }
+
+  // .cart__total
+
+  &__total {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  // .cart__total-text
+
+  &__total-text {
+    font-weight: 700;
+  }
+
+  // .cart__total-sum
+
+  &__total-sum {
+    font-size: 18px;
+    font-weight: 700;
+    color: #830cc4;
+    margin-bottom: 10px;
+  }
+
+  // .cart__button
+
+  &__button {
+    width: 100%;
+  }
+}
+
+.item-cart {
+  border-bottom: 1px solid #efefef;
+  padding: 15px 0;
+  // .item-cart__name
+
+  &__name {
+    font-size: 12px;
+    margin-bottom: 5px;
+  }
+
+  &__footer {
+    display: flex;
+    gap: 15px;
+  }
+
+  // .item-cart__price
+
+  &__price {
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+
+  // .item-cart__counter
+
+  &__counter {
+  }
+
+  &__delete {
+    cursor: pointer;
+    transition: all 0.2s ease;
+    margin-left: auto;
+    @media (hover: hover) {
+      &:hover {
+        opacity: 0.6;
+      }
+    }
+  }
+}
+.counter-cart {
+  display: flex;
+  border-radius: 5px;
+  outline: 1px #bfbfbf solid;
+
+  & > * {
+    width: 26px;
+    height: 26px;
+    background-color: #efefef;
+  }
+  // .counter-cart__minus
+  &__minus,
+  &__plus {
+    transition: all 0.2s ease;
+    @media (hover: hover) {
+      &:hover {
+        background-color: #bcbcbc;
+      }
+    }
+  }
+  &__minus {
+  }
+
+  // .counter-cart__count
+
+  &__count {
+    background-color: #fff;
+    text-align: center;
+    font-size: 12px;
+  }
+
+  // .counter-cart__plus
+
+  &__plus {
   }
 }

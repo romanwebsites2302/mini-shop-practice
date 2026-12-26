@@ -57,18 +57,81 @@
         </div>
       </header>
       <main class="main">
-        <section class="hero">
-          <div class="hero__container">
-            <div class="hero__inner">
-              <h1 class="hero__title">Покупай с удовольствием!</h1>
-              <p class="hero__text">Лучшие товары по приятным ценам</p>
-              <a href="#" class="hero__button button"
-                ><span>Перейти к покупкам</span>
-                <i class="fa-solid fa-arrow-right button-arrow"></i
-              ></a>
-            </div>
+        <div class="main__container">
+          <div class="inner">
+            <section class="hero">
+              <div class="hero__inner">
+                <h1 class="hero__title">Покупай с удовольствием!</h1>
+                <p class="hero__text">Лучшие товары по приятным ценам</p>
+                <a href="#" class="hero__button button"
+                  ><span>Перейти к покупкам</span>
+                  <i class="fa-solid fa-arrow-right button-arrow"></i
+                ></a>
+              </div>
+            </section>
           </div>
-        </section>
+          <asside class="right-section">
+            <form action="#" class="right-section__cart cart">
+              <header class="cart__header">
+                <div class="cart__title">
+                  <i class="fa-solid fa-cart-shopping"></i>
+                  <p>Корзина</p>
+                </div>
+                <span class="cart__close">
+                  <i class="fa-solid fa-xmark"></i>
+                </span>
+              </header>
+              <div class="cart_inner">
+                <div class="cart__items">
+                  <div class="cart__item item-cart">
+                    <div class="item-cart__name">IPhone 15</div>
+                    <div class="item-cart__price">$799</div>
+                    <div class="item-cart__footer">
+                      <div class="item-cart__counter counter-cart">
+                        <button class="counter-cart__minus">-</button>
+                        <input
+                          name="counter-text"
+                          type="text"
+                          value="1"
+                          class="counter-cart__count"
+                        />
+                        <button class="counter-cart__plus">+</button>
+                      </div>
+                      <button class="item-cart__delete">
+                        <i class="fa-solid fa-trash-can"></i>
+                      </button>
+                    </div>
+                  </div>
+                  <div class="cart__item item-cart">
+                    <div class="item-cart__name">IPhone 15</div>
+                    <div class="item-cart__price">$799</div>
+                    <div class="item-cart__footer">
+                      <div class="item-cart__counter counter-cart">
+                        <button class="counter-cart__minus">-</button>
+                        <input
+                          type="text"
+                          value="1"
+                          class="counter-cart__count"
+                        />
+                        <button class="counter-cart__plus">+</button>
+                      </div>
+                      <button class="item-cart__delete">
+                        <i class="fa-solid fa-trash-can"></i>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+                <div class="cart__total">
+                  <div class="cart__total-text">Итого:</div>
+                  <div class="cart__total-sum">$1048</div>
+                </div>
+                <button type="submit" class="cart__button button">
+                  Оформить заказ
+                </button>
+              </div>
+            </form>
+          </asside>
+        </div>
       </main>
       <footer class="footer"></footer>
     </div>

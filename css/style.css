@@ -35,8 +35,9 @@ body {
   min-height: 100%;
 }
 
-.main {
-  flex: 1 1 auto;
+.main__container {
+  display: flex;
+  gap: 20px;
 }
 
 div[class*=__container] {
@@ -104,6 +105,7 @@ div[class*=__container] {
 -------------------------------------------------------------------------------------------*/
 .header {
   padding: 20px 0;
+  margin-bottom: 20px;
   border-bottom: 1px solid #efefef;
 }
 .header__container {
@@ -184,9 +186,6 @@ div[class*=__container] {
 /*-------------------------------------------------------------------------------------------
 --------------------------------------HERO---------------------------------------------
 -------------------------------------------------------------------------------------------*/
-.hero {
-  margin-top: 20px;
-}
 .hero__inner {
   padding: 30px;
   border-radius: 15px;
@@ -204,4 +203,123 @@ div[class*=__container] {
 }
 .hero__button .button-arrow {
   margin-left: 10px;
+}
+
+/*-------------------------------------------------------------------------------------------
+-----------------------------------------INNER---------------------------------------------
+-------------------------------------------------------------------------------------------*/
+.inner {
+  flex: 1 1 auto;
+}
+
+/*-------------------------------------------------------------------------------------------
+-----------------------------------------CART---------------------------------------------
+-------------------------------------------------------------------------------------------*/
+.right-section__cart {
+  border-radius: 10px;
+  overflow: hidden;
+  background-color: #efefef;
+  min-width: 250px;
+  position: sticky;
+  top: 10px;
+}
+
+.cart_inner {
+  background-color: #fff;
+  border-radius: 10px;
+  border: 1px #efefef solid;
+  padding: 0 20px 20px 20px;
+}
+.cart__header {
+  padding: 10px;
+  display: flex;
+  font-size: 16px;
+  font-weight: 700;
+}
+.cart__title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.cart__close {
+  margin-left: auto;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+@media (hover: hover) {
+  .cart__close:hover {
+    opacity: 0.5;
+  }
+}
+.cart__items {
+  background-color: #fff;
+  margin-bottom: 15px;
+}
+.cart__total {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.cart__total-text {
+  font-weight: 700;
+}
+.cart__total-sum {
+  font-size: 18px;
+  font-weight: 700;
+  color: #830cc4;
+  margin-bottom: 10px;
+}
+.cart__button {
+  width: 100%;
+}
+
+.item-cart {
+  border-bottom: 1px solid #efefef;
+  padding: 15px 0;
+}
+.item-cart__name {
+  font-size: 12px;
+  margin-bottom: 5px;
+}
+.item-cart__footer {
+  display: flex;
+  gap: 15px;
+}
+.item-cart__price {
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+.item-cart__delete {
+  cursor: pointer;
+  transition: all 0.2s ease;
+  margin-left: auto;
+}
+@media (hover: hover) {
+  .item-cart__delete:hover {
+    opacity: 0.6;
+  }
+}
+
+.counter-cart {
+  display: flex;
+  border-radius: 5px;
+  outline: 1px #bfbfbf solid;
+}
+.counter-cart > * {
+  width: 26px;
+  height: 26px;
+  background-color: #efefef;
+}
+.counter-cart__minus, .counter-cart__plus {
+  transition: all 0.2s ease;
+}
+@media (hover: hover) {
+  .counter-cart__minus:hover, .counter-cart__plus:hover {
+    background-color: #bcbcbc;
+  }
+}
+.counter-cart__count {
+  background-color: #fff;
+  text-align: center;
+  font-size: 12px;
 }
