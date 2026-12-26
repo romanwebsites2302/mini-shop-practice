@@ -39,9 +39,9 @@
             </ul>
           </nav>
           <div class="header__inner">
-            <div class="header__switch-theme">
-              <i class="fa-regular fa-sun header__theme"></i>
-              <i class="fa-solid fa-moon header__theme _active"></i>
+            <div class="header__switch-theme switch-theme">
+              <i class="fa-regular fa-sun switch-theme__theme"></i>
+              <i class="fa-solid fa-moon switch-theme__theme _active"></i>
               <span></span>
             </div>
             <div class="header__right">
@@ -130,6 +130,34 @@
                 </button>
               </div>
             </form>
+            <form action="#" class="right-section__settings settings">
+              <div class="settings__title">
+                <i class="fa-solid fa-gear"></i>
+                <p>Настройки</p>
+              </div>
+              <div class="settings__theme">
+                <div class="settings__text">Тема:</div>
+                <div class="settings__switch-theme switch-theme">
+                  <i class="fa-regular fa-sun switch-theme__theme"></i>
+                  <i class="fa-solid fa-moon switch-theme__theme _active"></i>
+                  <span></span>
+                </div>
+              </div>
+
+              <div class="settings__goods-quantity">
+                <div class="settings__text">Товаров на странице:</div>
+                <div class="settings__select">
+                  <select name="goods-quantity" id="goods-quantity">
+                    <option value="20" selected>20</option>
+                    <option value="40">40</option>
+                    <option value="60">60</option>
+                    <option value="80">80</option>
+                    <option value="100">100</option>
+                  </select>
+                  <i class="fa-solid fa-angle-down"></i>
+                </div>
+              </div>
+            </form>
           </asside>
         </div>
       </main>
@@ -142,3 +170,7 @@
     <script src="js/script.js"></script>
   </body>
 </html>
+
+<!-- 
+
+-->

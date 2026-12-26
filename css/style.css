@@ -100,6 +100,39 @@ div[class*=__container] {
   }
 }
 
+.switch-theme {
+  width: 100px;
+  padding: 0 10px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-radius: 22px;
+  font-size: 22px;
+  background-color: rgba(132, 12, 196, 0.1254901961);
+  border: 1px #d7d7d7 solid;
+  position: relative;
+}
+.switch-theme .switch-theme__theme {
+  position: relative;
+  z-index: 1;
+  cursor: pointer;
+}
+.switch-theme ._active {
+  color: #fff;
+}
+.switch-theme span {
+  width: 44px;
+  height: 44px;
+  border-radius: 50px;
+  position: absolute;
+  z-index: 0;
+  right: 0;
+}
+.switch-theme:has(.fa-moon._active) span {
+  background-color: #830cc4;
+}
+
 /*-------------------------------------------------------------------------------------------
 --------------------------------------HEADER---------------------------------------------
 -------------------------------------------------------------------------------------------*/
@@ -119,33 +152,6 @@ div[class*=__container] {
 .header__inner {
   display: flex;
   align-items: center;
-}
-.header__switch-theme {
-  width: 100px;
-  padding: 0 10px;
-  height: 44px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  border-radius: 22px;
-  font-size: 22px;
-  background-color: rgba(132, 12, 196, 0.1254901961);
-  border: 1px #d7d7d7 solid;
-  position: relative;
-}
-.header__switch-theme ._active {
-  color: #fff;
-}
-.header__switch-theme span {
-  width: 44px;
-  height: 44px;
-  border-radius: 50px;
-  position: absolute;
-  z-index: -1;
-  right: 0;
-}
-.header__switch-theme:has(.fa-moon._active) span {
-  background-color: #830cc4;
 }
 .header__right {
   height: 100%;
@@ -215,13 +221,15 @@ div[class*=__container] {
 /*-------------------------------------------------------------------------------------------
 -----------------------------------------CART---------------------------------------------
 -------------------------------------------------------------------------------------------*/
+.right-section {
+  position: sticky;
+  top: 10px;
+}
 .right-section__cart {
   border-radius: 10px;
   overflow: hidden;
   background-color: #efefef;
   min-width: 250px;
-  position: sticky;
-  top: 10px;
 }
 
 .cart_inner {
@@ -322,4 +330,64 @@ div[class*=__container] {
   background-color: #fff;
   text-align: center;
   font-size: 12px;
+}
+/*-------------------------------------------------------------------------------------------
+---------------------------------------SETTINGS---------------------------------------------
+-------------------------------------------------------------------------------------------*/
+.right-section__settings {
+  margin-top: 20px;
+}
+
+.settings {
+  padding: 15px;
+  border-radius: 15px;
+  background-color: #efefef;
+  top: 20px;
+}
+.settings__title {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+.settings__theme {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+.settings__goods-quantity {
+  display: flex;
+}
+.settings__select {
+  margin-left: auto;
+  position: relative;
+}
+.settings__select:has(select:open) svg {
+  transform: translateY(-50%) rotate(180deg);
+}
+.settings__select:hover svg {
+  transform: translateY(-50%) rotate(20deg);
+}
+.settings__select select {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  width: 50px;
+  background-color: #fff;
+  border-radius: 5px;
+  padding: 5px;
+  border: 1px #cdcdcd solid;
+  cursor: pointer;
+}
+.settings__select select:focus {
+  outline: none;
+}
+.settings__select svg {
+  pointer-events: none;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  right: 0;
+  cursor: pointer;
+  transition: all 0.2s ease;
 }
