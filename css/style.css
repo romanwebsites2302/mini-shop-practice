@@ -37,6 +37,7 @@ body {
 
 .main__container {
   display: flex;
+  align-items: flex-start;
   gap: 20px;
 }
 
@@ -131,6 +132,40 @@ div[class*=__container] {
 }
 .switch-theme:has(.fa-moon._active) span {
   background-color: #830cc4;
+}
+
+.quantity-select {
+  position: relative;
+  width: 50px;
+}
+.quantity-select:has(select:open) svg {
+  transform: translateY(-50%) rotate(180deg);
+}
+.quantity-select:hover svg {
+  transform: translateY(-50%) rotate(20deg);
+}
+.quantity-select select {
+  width: 50px;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  background-color: #fff;
+  border-radius: 5px;
+  padding: 5px;
+  border: 1px #cdcdcd solid;
+  cursor: pointer;
+}
+.quantity-select select:focus {
+  outline: none;
+}
+.quantity-select svg {
+  pointer-events: none;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  right: 0;
+  cursor: pointer;
+  transition: all 0.2s ease;
 }
 
 /*-------------------------------------------------------------------------------------------
@@ -311,6 +346,7 @@ div[class*=__container] {
 .counter-cart {
   display: flex;
   border-radius: 5px;
+  overflow: hidden;
   outline: 1px #bfbfbf solid;
 }
 .counter-cart > * {
@@ -360,34 +396,49 @@ div[class*=__container] {
 }
 .settings__select {
   margin-left: auto;
-  position: relative;
 }
-.settings__select:has(select:open) svg {
-  transform: translateY(-50%) rotate(180deg);
+
+/*-------------------------------------------------------------------------------------------
+------------------------------------CATALOG---------------------------------------------
+-------------------------------------------------------------------------------------------*/
+.catalog__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 15px;
 }
-.settings__select:hover svg {
-  transform: translateY(-50%) rotate(20deg);
+.catalog__found {
+  font-weight: 600;
 }
-.settings__select select {
-  appearance: none;
-  -webkit-appearance: none;
-  -moz-appearance: none;
-  width: 50px;
-  background-color: #fff;
-  border-radius: 5px;
-  padding: 5px;
-  border: 1px #cdcdcd solid;
-  cursor: pointer;
+.catalog__show {
+  display: flex;
+  gap: 10px;
+  align-items: center;
 }
-.settings__select select:focus {
-  outline: none;
+.catalog__show-text {
+  color: rgb(78, 78, 78);
 }
-.settings__select svg {
-  pointer-events: none;
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  right: 0;
-  cursor: pointer;
-  transition: all 0.2s ease;
+.catalog__items {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+.card {
+  border-radius: 15px;
+  background-color: #f9f9f9;
+  border: 1px #bababa solid;
+  padding: 15px;
+  min-height: 200px;
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+  justify-content: space-between;
+}
+.card__title {
+  font-size: 18px;
+  font-weight: 600;
+}
+.card__price {
+  font-size: 22px;
+  font-weight: 500;
 }
