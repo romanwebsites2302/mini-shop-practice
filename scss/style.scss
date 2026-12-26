@@ -799,3 +799,85 @@ div[class*="__container"] {
     }
   }
 }
+
+/*-------------------------------------------------------------------------------------------
+--------------------------------------COOKIE---------------------------------------------
+-------------------------------------------------------------------------------------------*/
+
+.cookie {
+  position: fixed;
+  z-index: 2;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: #fff;
+  border: 1px #efefef solid;
+  width: 90%;
+  box-shadow: 0px 5px 20px rgba($color: #000000, $alpha: 0.2);
+  border-radius: 15px;
+  padding: 15px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: all 0.2s ease;
+  &.close {
+    visibility: hidden;
+    opacity: 0;
+  }
+  // .cookie__left
+
+  &__left {
+  }
+
+  // .cookie__title
+
+  &__title {
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+
+  // .cookie__text
+
+  &__text {
+    max-width: 76%;
+  }
+
+  // .cookie__link
+
+  &__link {
+    color: #830cc4;
+    text-decoration: underline !important;
+    @media (hover: hover) {
+      &:hover {
+        text-decoration: none !important;
+      }
+    }
+  }
+
+  // .cookie__button
+
+  &__button {
+    width: 120px;
+    height: 50px;
+    @media (hover: hover) {
+      &:hover {
+        opacity: 1;
+        background-color: #fff;
+        border: 1px #830cc4 solid;
+        color: #830cc4;
+      }
+    }
+  }
+  &__button-reject {
+    background-color: #fff;
+    border: 1px #830cc4 solid;
+    color: #830cc4;
+    @media (hover: hover) {
+      &:hover {
+        opacity: 1;
+        background-color: #830cc4;
+        color: #fff;
+      }
+    }
+  }
+}

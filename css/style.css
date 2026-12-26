@@ -582,3 +582,68 @@ div[class*=__container] {
     transform: rotate(180deg);
   }
 }
+
+/*-------------------------------------------------------------------------------------------
+--------------------------------------COOKIE---------------------------------------------
+-------------------------------------------------------------------------------------------*/
+.cookie {
+  position: fixed;
+  z-index: 2;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: #fff;
+  border: 1px #efefef solid;
+  width: 90%;
+  box-shadow: 0px 5px 20px rgba(0, 0, 0, 0.2);
+  border-radius: 15px;
+  padding: 15px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: all 0.2s ease;
+}
+.cookie.close {
+  visibility: hidden;
+  opacity: 0;
+}
+.cookie__title {
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+.cookie__text {
+  max-width: 76%;
+}
+.cookie__link {
+  color: #830cc4;
+  text-decoration: underline !important;
+}
+@media (hover: hover) {
+  .cookie__link:hover {
+    text-decoration: none !important;
+  }
+}
+.cookie__button {
+  width: 120px;
+  height: 50px;
+}
+@media (hover: hover) {
+  .cookie__button:hover {
+    opacity: 1;
+    background-color: #fff;
+    border: 1px #830cc4 solid;
+    color: #830cc4;
+  }
+}
+.cookie__button-reject {
+  background-color: #fff;
+  border: 1px #830cc4 solid;
+  color: #830cc4;
+}
+@media (hover: hover) {
+  .cookie__button-reject:hover {
+    opacity: 1;
+    background-color: #830cc4;
+    color: #fff;
+  }
+}
