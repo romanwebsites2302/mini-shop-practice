@@ -59,7 +59,7 @@
               <span></span>
             </div>
             <div class="header__right">
-              <button href="#" class="header__settings">
+              <button class="header__settings">
                 <i class="fa-solid fa-gear"></i>
               </button>
               <button class="header__cart">
@@ -84,9 +84,9 @@
               </div>
             </section>
             <div class="inner-inner">
-              <asside class="filter">
+              <aside class="filter">
                 <form action="#" name="filter">
-                  <div class="filter__title">Поиск</div>
+                  <h3 class="filter__title">Поиск</h3>
                   <div class="filter__input">
                     <i class="fa-solid fa-magnifying-glass"></i>
                     <input
@@ -95,7 +95,7 @@
                       placeholder="Поиск товаров..."
                     />
                   </div>
-                  <div class="filter__title">Категории</div>
+                  <h3 class="filter__title">Категории</h3>
                   <div class="filter__categories">
                     <label for="filter-all" class="filter__category">
                       <input
@@ -135,7 +135,7 @@
                       Наушники
                     </label>
                   </div>
-                  <div class="filter__title">Сортировка по цене</div>
+                  <h3 class="filter__title">Сортировка по цене</h3>
                   <div class="filter__select quantity-select">
                     <select name="filter-sort" id="filter-sort">
                       <option value="cheap" selected>Сначала дешевые</option>
@@ -148,7 +148,7 @@
                     <p>Сбросить фильтры</p>
                   </button>
                 </form>
-              </asside>
+              </aside>
               <section class="catalog">
                 <div class="catalog__header">
                   <div class="catalog__found">Найдено: 40 товаров</div>
@@ -323,7 +323,7 @@
               </section>
             </div>
           </div>
-          <asside class="right-section">
+          <aside class="right-section">
             <form action="#" class="right-section__cart cart">
               <header class="cart__header">
                 <div class="cart__title">
@@ -400,7 +400,7 @@
               <div class="settings__goods-quantity">
                 <div class="settings__text">Товаров на странице:</div>
                 <div class="settings__select quantity-select">
-                  <select name="goods-quantity" id="goods-quantity">
+                  <select name="goods-quantity" id="settings-quantity">
                     <option value="20" selected>20</option>
                     <option value="40">40</option>
                     <option value="60">60</option>
@@ -411,7 +411,7 @@
                 </div>
               </div>
             </form>
-          </asside>
+          </aside>
         </div>
       </main>
       <footer class="footer"></footer>
@@ -425,5 +425,8 @@
 </html>
 
 <!-- 
-исправил анимацию куки
+исправил aside
+исправил дублирующийся id
+filter title исправил на h3
+переименовал cookieButtons
 -->
