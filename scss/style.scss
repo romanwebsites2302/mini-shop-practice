@@ -572,6 +572,21 @@ div[class*="__container"] {
 ------------------------------------CATALOG---------------------------------------------
 -------------------------------------------------------------------------------------------*/
 
+@keyframes loading {
+  0% {
+    content: ".";
+  }
+  33% {
+    content: "..";
+  }
+  66% {
+    content: "...";
+  }
+  100% {
+    content: ".";
+  }
+}
+
 .catalog {
   flex: 1 1 auto; // .catalog__header
   &__header {
@@ -579,6 +594,16 @@ div[class*="__container"] {
     align-items: center;
     justify-content: space-between;
     margin-bottom: 15px;
+  }
+
+  &__loading {
+    &::after {
+      content: "";
+      animation: loading 1s steps(1, end) infinite;
+    }
+    &.done {
+      display: none;
+    }
   }
 
   // .catalog__found
@@ -623,25 +648,36 @@ div[class*="__container"] {
   min-height: 200px;
   display: flex;
   flex-direction: column;
-  text-align: center;
   justify-content: space-between;
+  gap: 8px;
+  font-size: 14px;
+  &__image {
+    height: 150px;
+    text-align: center;
+    img {
+      height: 100%;
+    }
+  }
   // .card__title
 
   &__title {
-    font-size: 18px;
-    font-weight: 600;
   }
 
   // .card__price
 
   &__price {
-    font-size: 22px;
-    font-weight: 500;
+    font-weight: 600;
   }
 
   // .card__butotn
 
   &__button {
+    font-size: 12px;
+    height: 30px;
+    border-radius: 6px;
+    padding: 0px 10px;
+    width: fit-content;
+    gap: 6px;
   }
 }
 
@@ -661,6 +697,7 @@ div[class*="__container"] {
 -------------------------------------------------------------------------------------------*/
 
 .filter {
+  min-width: 240px;
   width: 240px;
   display: flex;
   flex-direction: column;

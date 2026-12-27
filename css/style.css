@@ -401,6 +401,20 @@ div[class*=__container] {
 /*-------------------------------------------------------------------------------------------
 ------------------------------------CATALOG---------------------------------------------
 -------------------------------------------------------------------------------------------*/
+@keyframes loading {
+  0% {
+    content: ".";
+  }
+  33% {
+    content: "..";
+  }
+  66% {
+    content: "...";
+  }
+  100% {
+    content: ".";
+  }
+}
 .catalog {
   flex: 1 1 auto;
 }
@@ -409,6 +423,13 @@ div[class*=__container] {
   align-items: center;
   justify-content: space-between;
   margin-bottom: 15px;
+}
+.catalog__loading::after {
+  content: "";
+  animation: loading 1s steps(1, end) infinite;
+}
+.catalog__loading.done {
+  display: none;
 }
 .catalog__found {
   font-weight: 600;
@@ -434,17 +455,30 @@ div[class*=__container] {
   min-height: 200px;
   display: flex;
   flex-direction: column;
-  text-align: center;
   justify-content: space-between;
+  gap: 8px;
+  font-size: 14px;
 }
-.card__title {
-  font-size: 18px;
-  font-weight: 600;
+.card__image {
+  height: 150px;
+  text-align: center;
+}
+.card__image img {
+  height: 100%;
 }
 .card__price {
-  font-size: 22px;
-  font-weight: 500;
+  font-weight: 600;
 }
+.card__button {
+  font-size: 12px;
+  height: 30px;
+  border-radius: 6px;
+  padding: 0px 10px;
+  width: -moz-fit-content;
+  width: fit-content;
+  gap: 6px;
+}
+
 /*-------------------------------------------------------------------------------------------
 ----------------------------------INNER-INNER---------------------------------------------
 -------------------------------------------------------------------------------------------*/
@@ -459,6 +493,7 @@ div[class*=__container] {
 ------------------------------------FILTER---------------------------------------------
 -------------------------------------------------------------------------------------------*/
 .filter {
+  min-width: 240px;
   width: 240px;
   display: flex;
   flex-direction: column;
