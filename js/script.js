@@ -1,7 +1,11 @@
 "use strict";
 
+const catalogItems = document.querySelector(".catalog__items");
+let controller;
+
 cookieButtons();
-getProducts();
+getProducts("https://dummyjson.com/products");
+searchProducts();
 
 /*-------------------------------------------------------------------------------------------
 --------------------------------------COOKIE---------------------------------------------
@@ -22,26 +26,46 @@ function cookieButtons() {
 ---------------------------------------API---------------------------------------------
 -------------------------------------------------------------------------------------------*/
 
-async function getProducts() {
+async function getProducts(http) {
+  const loading = document.querySelector(".catalog__loading");
+  const catalogError = document.querySelector(".catalog__error");
+
   try {
-    const productsAPI = await fetch("https://dummyjson.com/products");
+    if (controller) {
+      controller.abort();
+    }
+
+    controller = new AbortController();
+
+    if (!catalogItems) return;
+    catalogItems.innerHTML = ``;
+
+    if (loading) {
+      loading.classList.remove("done");
+    }
+    if (catalogError) {
+      catalogError.textContent = "";
+    }
+    const productsAPI = await fetch(http, { signal: controller.signal });
     if (!productsAPI.ok) {
       throw new Error("Ошибка HTTP: " + productsAPI.status);
     }
     const productsJSON = await productsAPI.json();
     addProducts(productsJSON.products);
   } catch (error) {
-    const catalogError = document.querySelector(".catalog__error");
-    catalogError.innerHTML = "Ошибка загрузки товаров: " + error;
+    if (error.name === "AbortError") return;
     console.log("Ошибка загрузки товаров: " + error);
+    if (catalogError) {
+      catalogError.textContent = "Ошибка загрузки товаров";
+    }
   } finally {
-    const loading = document.querySelector(".catalog__loading");
-    loading.classList.add("done");
+    if (loading) {
+      loading.classList.add("done");
+    }
   }
 }
 
 function addProducts(products) {
-  const catalogItems = document.querySelector(".catalog__items");
   if (!catalogItems) return;
   products.forEach((product) => {
     catalogItems.append(productToHTML(product));
@@ -53,7 +77,7 @@ function productToHTML(product) {
   productCard.classList.add("catalog__item", "card");
   productCard.innerHTML = `
     <div class="card__image">
-      <img src="${product.thumbnail}" alt="">
+      <img src="${product.thumbnail}" alt="${product.title}" loading="lazy">
     </div>
     <h3 class="card__title">${product.title}</h3>
     <div class="card__price">$${product.price}</div>
@@ -63,4 +87,22 @@ function productToHTML(product) {
     </button>
   `;
   return productCard;
+}
+
+/*-------------------------------------------------------------------------------------------
+--------------------------------------SEARCH---------------------------------------------
+-------------------------------------------------------------------------------------------*/
+
+function searchProducts() {
+  const search = document.querySelector(".filter__input input");
+  if (!search) return;
+  search.addEventListener("input", function (e) {
+    const inputText = search.value.trim();
+    if (inputText === "") {
+      getProducts("https://dummyjson.com/products");
+    } else {
+      const query = encodeURIComponent(inputText);
+      getProducts(`https://dummyjson.com/products/search?q=${query}`);
+    }
+  });
 }
