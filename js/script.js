@@ -6,6 +6,8 @@ let controller;
 cookieButtons();
 getProducts("https://dummyjson.com/products");
 searchProducts();
+getCategories();
+addSort();
 
 /*-------------------------------------------------------------------------------------------
 --------------------------------------COOKIE---------------------------------------------
@@ -102,6 +104,7 @@ function searchProducts() {
     }
   });
   search.addEventListener("input", function (e) {
+    clearCategory();
     const inputText = search.value.trim();
     if (inputText === "") {
       getProducts("https://dummyjson.com/products");
@@ -167,4 +170,32 @@ function checkCategory() {
   });
 }
 
-getCategories();
+/*-------------------------------------------------------------------------------------------
+---------------------------------------CLEAR CATEGORY---------------------------------------------
+-------------------------------------------------------------------------------------------*/
+
+function clearCategory() {
+  const categories = document.querySelectorAll(".filter__category input");
+  categories.forEach((category) => {
+    category.checked = false;
+  });
+  categories[0].checked = true;
+}
+
+/*-------------------------------------------------------------------------------------------
+---------------------------------------SORT---------------------------------------------
+-------------------------------------------------------------------------------------------*/
+
+function addSort() {
+  const sort = document.getElementById("filter-sort");
+  sort.addEventListener("change", function (e) {
+    clearCategory();
+    if (sort.value === "default") {
+      getProducts("https://dummyjson.com/products");
+    } else if (sort.value === "cheap") {
+      getProducts("https://dummyjson.com/products?sortBy=price&order=asc");
+    } else if (sort.value === "expensive") {
+      getProducts("https://dummyjson.com/products?sortBy=price&order=desc");
+    }
+  });
+}

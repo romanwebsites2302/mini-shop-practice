@@ -111,7 +111,9 @@
                   <h3 class="filter__title">Сортировка по цене</h3>
                   <div class="filter__select quantity-select">
                     <select name="filter-sort" id="filter-sort">
-                      <option value="cheap" selected>Сначала дешевые</option>
+                      <option value="default" selected>По умолчанию</option>
+                      <option value="cheap">Сначала дешевые</option>
+
                       <option value="expensive">Сначала дорогие</option>
                     </select>
                     <i class="fa-solid fa-angle-down"></i>
@@ -248,6 +250,5 @@
 </html>
 
 <!-- 
-добавил preventDefault у поиска
-поменял checkbox на radio
+сделал чтобы при поиске выбирались все категори
 -->
