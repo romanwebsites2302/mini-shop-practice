@@ -31,14 +31,13 @@ async function getProducts(http) {
   const catalogError = document.querySelector(".catalog__error");
 
   try {
+    if (!catalogItems) return;
+    catalogItems.innerHTML = ``;
     if (controller) {
       controller.abort();
     }
 
     controller = new AbortController();
-
-    if (!catalogItems) return;
-    catalogItems.innerHTML = ``;
 
     if (loading) {
       loading.classList.remove("done");
@@ -73,9 +72,9 @@ function addProducts(products) {
 }
 
 function productToHTML(product) {
-  const productCard = document.createElement("article");
-  productCard.classList.add("catalog__item", "card");
-  productCard.innerHTML = `
+  const categoryBody = document.createElement("article");
+  categoryBody.classList.add("catalog__item", "card");
+  categoryBody.innerHTML = `
     <div class="card__image">
       <img src="${product.thumbnail}" alt="${product.title}" loading="lazy">
     </div>
@@ -86,7 +85,7 @@ function productToHTML(product) {
       <p>В корзину</p>
     </button>
   `;
-  return productCard;
+  return categoryBody;
 }
 
 /*-------------------------------------------------------------------------------------------
@@ -96,6 +95,12 @@ function productToHTML(product) {
 function searchProducts() {
   const search = document.querySelector(".filter__input input");
   if (!search) return;
+  search.addEventListener("keydown", function (e) {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      search.blur();
+    }
+  });
   search.addEventListener("input", function (e) {
     const inputText = search.value.trim();
     if (inputText === "") {
@@ -106,3 +111,60 @@ function searchProducts() {
     }
   });
 }
+
+/*-------------------------------------------------------------------------------------------
+--------------------------------------CATEGORIES---------------------------------------------
+-------------------------------------------------------------------------------------------*/
+
+async function getCategories(params) {
+  const categoriesBody = document.querySelector(".filter__categories");
+  if (!categoriesBody) return;
+  const remotedCategories = await fetch(
+    "https://dummyjson.com/products/categories",
+  );
+  const categories = await remotedCategories.json();
+  addCategory(categories);
+  checkCategory();
+}
+
+function addCategory(categories) {
+  const categoriesBody = document.querySelector(".filter__categories");
+  if (!categoriesBody) return;
+  categories.forEach((category) => {
+    categoriesBody.append(categoryToHTML(category));
+  });
+}
+
+function categoryToHTML(category) {
+  const categoryBody = document.createElement("label");
+  categoryBody.setAttribute("for", category.slug);
+  categoryBody.classList.add("filter__category");
+  categoryBody.innerHTML = `
+    <input
+      type="radio"
+      name="filter-category"
+      value="${category.slug}"
+      id="${category.slug}"
+    />
+    ${category.name}
+  `;
+  return categoryBody;
+}
+
+function checkCategory() {
+  const filterCategories = document.querySelectorAll(".filter__category input");
+
+  filterCategories.forEach((category) => {
+    category.addEventListener("change", function (e) {
+      if (category.value === "filter-all") {
+        getProducts("https://dummyjson.com/products");
+      } else {
+        getProducts(
+          `https://dummyjson.com/products/category/${category.value}`,
+        );
+      }
+    });
+  });
+}
+
+getCategories();

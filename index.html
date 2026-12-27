@@ -99,40 +99,13 @@
                   <div class="filter__categories">
                     <label for="filter-all" class="filter__category">
                       <input
-                        type="checkbox"
+                        type="radio"
                         name="filter-category"
                         value="filter-all"
                         id="filter-all"
                         checked
                       />
                       Все категории
-                    </label>
-                    <label for="filter-phones" class="filter__category">
-                      <input
-                        type="checkbox"
-                        name="filter-category"
-                        value="filter-phones"
-                        id="filter-phones"
-                      />
-                      Телефоны
-                    </label>
-                    <label for="filter-laptops" class="filter__category">
-                      <input
-                        type="checkbox"
-                        name="filter-category"
-                        value="filter-laptops"
-                        id="filter-laptops"
-                      />
-                      Ноутбуки
-                    </label>
-                    <label for="filter-headphones" class="filter__category">
-                      <input
-                        type="checkbox"
-                        name="filter-category"
-                        value="filter-headphones"
-                        id="filter-headphones"
-                      />
-                      Наушники
                     </label>
                   </div>
                   <h3 class="filter__title">Сортировка по цене</h3>
@@ -275,9 +248,6 @@
 </html>
 
 <!-- 
-поменял innerHTML на textContent
-улучшил изображение карточки
-пофикшен js code обработки ошибки и загрузки товаров
-переделал общую фукцию получения товаров под изменчивый http
-реализовал поиск
+добавил preventDefault у поиска
+поменял checkbox на radio
 -->
