@@ -61,6 +61,9 @@ async function getProducts(http) {
     const productsJSON = await productsAPI.json();
     addProducts(productsJSON.products);
     await addCartFunctional();
+
+    const found = document.querySelector(".catalog__found");
+    found.textContent = `Найдено: ${productsJSON.products.length} товаров`;
   } catch (error) {
     if (error.name === "AbortError") return;
     console.log("Ошибка загрузки товаров: " + error);
