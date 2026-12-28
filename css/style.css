@@ -39,6 +39,7 @@ body {
   display: flex;
   align-items: flex-start;
   gap: 20px;
+  padding-bottom: 20px !important;
 }
 
 div[class*=__container] {
@@ -267,6 +268,9 @@ div[class*=__container] {
   min-width: 250px;
 }
 
+.cart {
+  width: 250px;
+}
 .cart_inner {
   background-color: #fff;
   border-radius: 10px;
@@ -319,6 +323,14 @@ div[class*=__container] {
 .item-cart {
   border-bottom: 1px solid #efefef;
   padding: 15px 0;
+  display: flex;
+  gap: 10px;
+}
+.item-cart__image {
+  width: 150px;
+}
+.item-cart__image img {
+  width: auto;
 }
 .item-cart__name {
   font-size: 12px;

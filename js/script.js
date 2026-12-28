@@ -54,6 +54,7 @@ async function getProducts(http) {
     }
     const productsJSON = await productsAPI.json();
     addProducts(productsJSON.products);
+    await addCartFunctional();
   } catch (error) {
     if (error.name === "AbortError") return;
     console.log("Ошибка загрузки товаров: " + error);
@@ -218,4 +219,132 @@ function addReset() {
     clearSort();
     getProducts("https://dummyjson.com/products");
   });
+}
+
+/*-------------------------------------------------------------------------------------------
+--------------------------------------CART---------------------------------------------
+-------------------------------------------------------------------------------------------*/
+
+function addCartFunctional() {
+  const cartIcon = document.querySelector(".header__cart");
+  const cartItemsBody = document.querySelector(".cart__items");
+  const catalog = document.querySelector(".catalog");
+  const cartTotal = document.querySelector(".cart__total-sum");
+
+  catalog.addEventListener("click", function (e) {
+    let total = 0;
+
+    const target = e.target.closest(".card__button");
+    if (target) {
+      const card = target.parentElement;
+      const cardImageSrc = card.querySelector("img").getAttribute("src");
+      const cardTitle = card.querySelector(".card__title").textContent;
+      const cardPrice = card.querySelector(".card__price").textContent;
+
+      total += +cardPrice.slice(1);
+      let hasCard = false;
+
+      cartItemsBody.querySelectorAll(".cart__item").forEach((cartItem) => {
+        total +=
+          +cartItem.querySelector(".item-cart__price").textContent.slice(1) *
+          +cartItem.querySelector("input").value;
+        console.log(
+          cartItem.querySelector(".item-cart__name").textContent,
+          cardTitle,
+        );
+
+        if (
+          cartItem.querySelector(".item-cart__name").textContent === cardTitle
+        ) {
+          cartItem.querySelector("input").value =
+            +cartItem.querySelector("input").value + 1;
+          hasCard = true;
+          cartTotal.textContent = "$" + total.toFixed(2);
+          return;
+        }
+      });
+      if (hasCard) return;
+      const newCartItem = document.createElement("div");
+      newCartItem.className = "cart__item item-cart";
+      newCartItem.innerHTML = `
+        <div class="item-cart__image">
+          <img src=${cardImageSrc}>  
+        </div>
+        <div class="item-cart__body">
+          <div class="item-cart__name">${cardTitle}</div>
+          <div class="item-cart__price">${cardPrice}</div>
+          <div class="item-cart__footer">
+            <div class="item-cart__counter counter-cart">
+              <button class="counter-cart__minus">-</button>
+              <input name="counter-text" type="text" value="1" class="counter-cart__count">
+              <button class="counter-cart__plus">+</button>
+            </div>
+            <button class="item-cart__delete">
+              <svg class="svg-inline--fa fa-trash-can" data-prefix="fas" data-icon="trash-can" role="img" viewBox="0 0 448 512" aria-hidden="true" data-fa-i2svg=""><path fill="currentColor" d="M136.7 5.9C141.1-7.2 153.3-16 167.1-16l113.9 0c13.8 0 26 8.8 30.4 21.9L320 32 416 32c17.7 0 32 14.3 32 32s-14.3 32-32 32L32 96C14.3 96 0 81.7 0 64S14.3 32 32 32l96 0 8.7-26.1zM32 144l384 0 0 304c0 35.3-28.7 64-64 64L96 512c-35.3 0-64-28.7-64-64l0-304zm88 64c-13.3 0-24 10.7-24 24l0 192c0 13.3 10.7 24 24 24s24-10.7 24-24l0-192c0-13.3-10.7-24-24-24zm104 0c-13.3 0-24 10.7-24 24l0 192c0 13.3 10.7 24 24 24s24-10.7 24-24l0-192c0-13.3-10.7-24-24-24zm104 0c-13.3 0-24 10.7-24 24l0 192c0 13.3 10.7 24 24 24s24-10.7 24-24l0-192c0-13.3-10.7-24-24-24z"></path></svg><!-- <i class="fa-solid fa-trash-can"></i> Font Awesome fontawesome.com -->
+            </button>
+          </div>
+        </div>
+        
+      `;
+      cartItemsBody.append(newCartItem);
+      cartTotal.textContent = "$" + total.toFixed(2);
+      const counter = newCartItem.querySelector("input");
+
+      counter.addEventListener("input", function (e) {
+        e.preventDefault();
+        let total = 0;
+        console.log(1);
+
+        if (+counter.value <= 0) {
+          counter.value = 1;
+        } else if (+counter.value >= 100) {
+          counter.value = 99;
+        }
+        updateTotal();
+      });
+    }
+  });
+
+  cartItemsBody.addEventListener("click", function (e) {
+    e.preventDefault();
+    const minus = e.target.closest(".counter-cart__minus");
+    const plus = e.target.closest(".counter-cart__plus");
+    const trash = e.target.closest(".item-cart__delete");
+
+    if (minus) {
+      e.preventDefault();
+      const counter = minus.parentElement.children[1];
+      counter.value = +counter.value - 1;
+      if (+counter.value === 0) {
+        minus.closest(".item-cart").remove();
+      }
+
+      updateTotal();
+    } else if (plus) {
+      e.preventDefault();
+      const counter = plus.parentElement.children[1];
+      counter.value = +counter.value + 1;
+      if (+counter.value === 100) {
+        counter.value = 99;
+      }
+      updateTotal();
+    } else if (trash) {
+      trash.closest(".item-cart").remove();
+      updateTotal();
+    }
+  });
+}
+
+function updateTotal() {
+  const cartItemsBody = document.querySelector(".cart__items");
+  const cartTotal = document.querySelector(".cart__total-sum");
+
+  let total = 0;
+
+  cartItemsBody.querySelectorAll(".cart__item").forEach((cartItem) => {
+    total +=
+      +cartItem.querySelector(".item-cart__price").textContent.slice(1) *
+      +cartItem.querySelector("input").value;
+  });
+  cartTotal.textContent = "$" + total.toFixed(2);
 }
