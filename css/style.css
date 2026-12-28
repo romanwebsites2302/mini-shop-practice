@@ -13,10 +13,14 @@
 /*-------------------------------------------------------------------------------------------
 -----------------------------------------ПЕРЕМЕННЫЕ------------------------------------------
 -------------------------------------------------------------------------------------------*/
-/*-------------------------------------------------------------------------------------------
------------------------------------СТАНДАРТНЫЕ НАСТРОЙКИ-------------------------------------
--------------------------------------------------------------------------------------------*/
-html,
+:root {
+  --main-color: #830cc4;
+}
+:root.light-theme {
+  --main-color: rgb(249, 197, 8);
+}
+
+body.switch-theme html,
 body {
   height: 100%;
 }
@@ -55,7 +59,7 @@ div[class*=__container] {
   gap: 10px;
 }
 .logo__icon {
-  color: #830cc4;
+  color: var(--main-color);
 }
 
 .menu__list {
@@ -79,8 +83,8 @@ div[class*=__container] {
 }
 @media (hover: hover) {
   .menu__link:hover {
-    color: #830cc4;
-    background-color: rgba(131, 12, 196, 0.1);
+    color: var(--main-color);
+    background-color: rgba(var(--main-color), 0.1);
   }
 }
 
@@ -89,7 +93,7 @@ div[class*=__container] {
   align-items: center;
   justify-content: center;
   padding: 12px;
-  background-color: #830cc4;
+  background-color: var(--main-color);
   border-radius: 10px;
   text-align: center;
   color: #fff;
@@ -104,24 +108,25 @@ div[class*=__container] {
 
 .switch-theme {
   width: 100px;
-  padding: 0 10px;
+  padding: 0 8px;
   height: 44px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   border-radius: 22px;
   font-size: 22px;
-  background-color: rgba(132, 12, 196, 0.1254901961);
+  background-color: color-mix(in srgb, var(--main-color) 20%, transparent);
   border: 1px #d7d7d7 solid;
   position: relative;
+  color: #fff;
 }
 .switch-theme .switch-theme__theme {
   position: relative;
   z-index: 1;
   cursor: pointer;
 }
-.switch-theme ._active {
-  color: #fff;
+.switch-theme .fa-sun {
+  color: #000;
 }
 .switch-theme span {
   width: 44px;
@@ -130,9 +135,12 @@ div[class*=__container] {
   position: absolute;
   z-index: 0;
   right: 0;
+  background-color: var(--main-color);
+  transition: all 1s ease;
 }
-.switch-theme:has(.fa-moon._active) span {
-  background-color: #830cc4;
+:root.light-theme .switch-theme span {
+  right: 100%;
+  transform: translateX(100%);
 }
 
 .quantity-select {
@@ -217,7 +225,7 @@ div[class*=__container] {
   width: 14px;
   height: 14px;
   border-radius: 7px;
-  background-color: #830cc4;
+  background-color: var(--main-color);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -231,7 +239,7 @@ div[class*=__container] {
 .hero__inner {
   padding: 30px;
   border-radius: 15px;
-  background-color: rgba(185, 147, 241, 0.3803921569);
+  background-color: color-mix(in srgb, var(--main-color) 20%, transparent);
 }
 .hero__title {
   font-size: 32px;
@@ -313,7 +321,7 @@ div[class*=__container] {
 .cart__total-sum {
   font-size: 18px;
   font-weight: 700;
-  color: #830cc4;
+  color: var(--main-color);
   margin-bottom: 10px;
 }
 .cart__button {
@@ -556,7 +564,7 @@ div[class*=__container] {
 }
 @media (hover: hover) {
   .filter__category:hover {
-    color: #830cc4;
+    color: var(--main-color);
   }
 }
 .filter__category:before, .filter__category:after {
@@ -570,7 +578,7 @@ div[class*=__container] {
 .filter__category:before {
   width: 16px;
   height: 16px;
-  background-color: #830cc4;
+  background-color: var(--main-color);
   opacity: 0.4;
 }
 .filter__category:after {
@@ -582,7 +590,7 @@ div[class*=__container] {
   transition: all 0.2s ease;
 }
 .filter__category:has(input:checked) {
-  color: #830cc4;
+  color: var(--main-color);
 }
 .filter__category:has(input:checked)::before {
   opacity: 1;
@@ -662,7 +670,7 @@ div[class*=__container] {
   max-width: 76%;
 }
 .cookie__link {
-  color: #830cc4;
+  color: var(--main-color);
   text-decoration: underline !important;
 }
 @media (hover: hover) {
@@ -678,19 +686,19 @@ div[class*=__container] {
   .cookie__button:hover {
     opacity: 1;
     background-color: #fff;
-    border: 1px #830cc4 solid;
-    color: #830cc4;
+    border: 1px var(--main-color) solid;
+    color: var(--main-color);
   }
 }
 .cookie__button-reject {
   background-color: #fff;
-  border: 1px #830cc4 solid;
-  color: #830cc4;
+  border: 1px var(--main-color) solid;
+  color: var(--main-color);
 }
 @media (hover: hover) {
   .cookie__button-reject:hover {
     opacity: 1;
-    background-color: #830cc4;
+    background-color: var(--main-color);
     color: #fff;
   }
 }

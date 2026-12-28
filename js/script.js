@@ -1,6 +1,7 @@
 "use strict";
 
 const catalogItems = document.querySelector(".catalog__items");
+const cartItemsBody = document.querySelector(".cart__items");
 let controller;
 
 cookieButtons();
@@ -9,6 +10,11 @@ searchProducts();
 getCategories();
 addSort();
 addReset();
+addThemeFunctional();
+
+document.addEventListener("DOMContentLoaded", function (e) {
+  getCartFromLocalStorage();
+});
 
 /*-------------------------------------------------------------------------------------------
 --------------------------------------COOKIE---------------------------------------------
@@ -227,7 +233,6 @@ function addReset() {
 
 function addCartFunctional() {
   const cartIcon = document.querySelector(".header__cart");
-  const cartItemsBody = document.querySelector(".cart__items");
   const catalog = document.querySelector(".catalog");
   const cartTotal = document.querySelector(".cart__total-sum");
 
@@ -264,45 +269,10 @@ function addCartFunctional() {
         }
       });
       if (hasCard) return;
-      const newCartItem = document.createElement("div");
-      newCartItem.className = "cart__item item-cart";
-      newCartItem.innerHTML = `
-        <div class="item-cart__image">
-          <img src=${cardImageSrc}>  
-        </div>
-        <div class="item-cart__body">
-          <div class="item-cart__name">${cardTitle}</div>
-          <div class="item-cart__price">${cardPrice}</div>
-          <div class="item-cart__footer">
-            <div class="item-cart__counter counter-cart">
-              <button class="counter-cart__minus">-</button>
-              <input name="counter-text" type="text" value="1" class="counter-cart__count">
-              <button class="counter-cart__plus">+</button>
-            </div>
-            <button class="item-cart__delete">
-              <svg class="svg-inline--fa fa-trash-can" data-prefix="fas" data-icon="trash-can" role="img" viewBox="0 0 448 512" aria-hidden="true" data-fa-i2svg=""><path fill="currentColor" d="M136.7 5.9C141.1-7.2 153.3-16 167.1-16l113.9 0c13.8 0 26 8.8 30.4 21.9L320 32 416 32c17.7 0 32 14.3 32 32s-14.3 32-32 32L32 96C14.3 96 0 81.7 0 64S14.3 32 32 32l96 0 8.7-26.1zM32 144l384 0 0 304c0 35.3-28.7 64-64 64L96 512c-35.3 0-64-28.7-64-64l0-304zm88 64c-13.3 0-24 10.7-24 24l0 192c0 13.3 10.7 24 24 24s24-10.7 24-24l0-192c0-13.3-10.7-24-24-24zm104 0c-13.3 0-24 10.7-24 24l0 192c0 13.3 10.7 24 24 24s24-10.7 24-24l0-192c0-13.3-10.7-24-24-24zm104 0c-13.3 0-24 10.7-24 24l0 192c0 13.3 10.7 24 24 24s24-10.7 24-24l0-192c0-13.3-10.7-24-24-24z"></path></svg><!-- <i class="fa-solid fa-trash-can"></i> Font Awesome fontawesome.com -->
-            </button>
-          </div>
-        </div>
-        
-      `;
-      cartItemsBody.append(newCartItem);
+      createNewCartItem(cardImageSrc, cardTitle, cardPrice);
       cartTotal.textContent = "$" + total.toFixed(2);
-      const counter = newCartItem.querySelector("input");
-
-      counter.addEventListener("input", function (e) {
-        e.preventDefault();
-        let total = 0;
-        console.log(1);
-
-        if (+counter.value <= 0) {
-          counter.value = 1;
-        } else if (+counter.value >= 100) {
-          counter.value = 99;
-        }
-        updateTotal();
-      });
     }
+    updateTotal();
   });
 
   cartItemsBody.addEventListener("click", function (e) {
@@ -334,6 +304,46 @@ function addCartFunctional() {
     }
   });
 }
+function createNewCartItem(cardImageSrc, cardTitle, cardPrice, cardValue = 1) {
+  const newCartItem = document.createElement("div");
+  newCartItem.className = "cart__item item-cart";
+  newCartItem.innerHTML = `
+        <div class="item-cart__image">
+          <img src=${cardImageSrc}>  
+        </div>
+        <div class="item-cart__body">
+          <div class="item-cart__name">${cardTitle}</div>
+          <div class="item-cart__price">${cardPrice}</div>
+          <div class="item-cart__footer">
+            <div class="item-cart__counter counter-cart">
+              <button class="counter-cart__minus">-</button>
+              <input name="counter-text" type="text" value="${cardValue}" class="counter-cart__count">
+              <button class="counter-cart__plus">+</button>
+            </div>
+            <button class="item-cart__delete">
+              <svg class="svg-inline--fa fa-trash-can" data-prefix="fas" data-icon="trash-can" role="img" viewBox="0 0 448 512" aria-hidden="true" data-fa-i2svg=""><path fill="currentColor" d="M136.7 5.9C141.1-7.2 153.3-16 167.1-16l113.9 0c13.8 0 26 8.8 30.4 21.9L320 32 416 32c17.7 0 32 14.3 32 32s-14.3 32-32 32L32 96C14.3 96 0 81.7 0 64S14.3 32 32 32l96 0 8.7-26.1zM32 144l384 0 0 304c0 35.3-28.7 64-64 64L96 512c-35.3 0-64-28.7-64-64l0-304zm88 64c-13.3 0-24 10.7-24 24l0 192c0 13.3 10.7 24 24 24s24-10.7 24-24l0-192c0-13.3-10.7-24-24-24zm104 0c-13.3 0-24 10.7-24 24l0 192c0 13.3 10.7 24 24 24s24-10.7 24-24l0-192c0-13.3-10.7-24-24-24zm104 0c-13.3 0-24 10.7-24 24l0 192c0 13.3 10.7 24 24 24s24-10.7 24-24l0-192c0-13.3-10.7-24-24-24z"></path></svg><!-- <i class="fa-solid fa-trash-can"></i> Font Awesome fontawesome.com -->
+            </button>
+          </div>
+        </div>
+        
+      `;
+  cartItemsBody.append(newCartItem);
+
+  const counter = newCartItem.querySelector("input");
+
+  counter.addEventListener("input", function (e) {
+    e.preventDefault();
+    let total = 0;
+    console.log(1);
+
+    if (+counter.value <= 0) {
+      counter.value = 1;
+    } else if (+counter.value >= 100) {
+      counter.value = 99;
+    }
+    updateTotal();
+  });
+}
 
 function updateTotal() {
   const cartItemsBody = document.querySelector(".cart__items");
@@ -347,4 +357,62 @@ function updateTotal() {
       +cartItem.querySelector("input").value;
   });
   cartTotal.textContent = "$" + total.toFixed(2);
+
+  addCartToLocalStorage();
+}
+
+/*-------------------------------------------------------------------------------------------
+---------------------------------------LOCAL STORAGE---------------------------------------------
+-------------------------------------------------------------------------------------------*/
+
+function addCartToLocalStorage() {
+  const cartItems = document.querySelectorAll(".cart__item");
+  document.querySelector(".cart__total-sum").textContent;
+  let cartList = [];
+  cartItems.forEach((cartItem) => {
+    cartList.push({
+      img: cartItem.querySelector("img").getAttribute("src"),
+      name: cartItem.querySelector(".item-cart__name").textContent,
+      price: cartItem.querySelector(".item-cart__price").textContent,
+      quantity: cartItem.querySelector("input").value,
+    });
+  });
+  console.log(cartList);
+
+  localStorage.setItem("user", JSON.stringify(cartList));
+  localStorage.setItem(
+    "total",
+    document.querySelector(".cart__total-sum").textContent,
+  );
+}
+
+function getCartFromLocalStorage() {
+  const products = JSON.parse(localStorage.getItem("user"));
+  products.forEach((product) => {
+    createNewCartItem(
+      product.img,
+      product.name,
+      product.price,
+      product.quantity,
+    );
+  });
+  document.querySelector(".cart__total-sum").textContent =
+    localStorage.getItem("total");
+}
+
+/*-------------------------------------------------------------------------------------------
+----------------------------------------THEME---------------------------------------------
+-------------------------------------------------------------------------------------------*/
+
+function addThemeFunctional() {
+  const switchers = document.querySelectorAll(".switch-theme");
+  switchers.forEach((switcher) => {
+    switcher.addEventListener("click", function (e) {
+      if (e.target.closest(".fa-sun")) {
+        document.documentElement.classList.add("light-theme");
+      } else if (e.target.closest(".fa-moon")) {
+        document.documentElement.classList.remove("light-theme");
+      }
+    });
+  });
 }
