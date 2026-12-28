@@ -182,7 +182,7 @@ div[class*="__container"] {
     z-index: 0;
     right: 0;
     background-color: var(--main-color);
-    transition: all 1s ease;
+    transition: all 0.5s ease;
   }
 
   :root.light-theme & {
