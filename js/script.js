@@ -5,7 +5,7 @@ const cartItemsBody = document.querySelector(".cart__items");
 let controller;
 
 cookieButtons();
-getProducts("https://dummyjson.com/products");
+getProducts("https://dummyjson.com/products?limit=20");
 searchProducts();
 getCategories();
 addSort();
@@ -446,4 +446,24 @@ function getTheme() {
   } else {
     document.documentElement.classList.remove("light-theme");
   }
+} /*-------------------------------------------------------------------------------------------
+-------------------------------------SHOW---------------------------------------------
+-------------------------------------------------------------------------------------------*/
+
+function addShowFunctional() {
+  const showSelects = document.querySelectorAll(".quantity-select select");
+  console.log(showSelects);
+
+  showSelects.forEach((select) => {
+    select.addEventListener("change", function (e) {
+      const value = select.value;
+      console.log(value);
+      showSelects.forEach((select) => {
+        select.value = value;
+      });
+      getProducts(`https://dummyjson.com/products?limit=${value}`);
+    });
+  });
 }
+
+addShowFunctional();
