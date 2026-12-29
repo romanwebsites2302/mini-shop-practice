@@ -383,14 +383,10 @@ function addCartToLocalStorage() {
   console.log(cartList);
 
   localStorage.setItem("user", JSON.stringify(cartList));
-  localStorage.setItem(
-    "total",
-    document.querySelector(".cart__total-sum").textContent,
-  );
 }
 
 function getCartFromLocalStorage() {
-  const products = JSON.parse(localStorage.getItem("user"));
+  const products = JSON.parse(localStorage.getItem("user")) || [];
   products.forEach((product) => {
     createNewCartItem(
       product.img,
@@ -399,8 +395,7 @@ function getCartFromLocalStorage() {
       product.quantity,
     );
   });
-  document.querySelector(".cart__total-sum").textContent =
-    localStorage.getItem("total");
+  updateTotal();
 }
 
 /*-------------------------------------------------------------------------------------------
