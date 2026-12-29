@@ -280,7 +280,14 @@ div[class*=__container] {
 }
 
 .cart {
+  transition: all 0.5s ease;
+  visibility: visible;
+  opacity: 1;
   width: 250px;
+}
+.cart.closed {
+  visibility: hidden;
+  opacity: 0;
 }
 .cart_inner {
   background-color: #fff;
@@ -395,6 +402,7 @@ div[class*=__container] {
 -------------------------------------------------------------------------------------------*/
 .right-section__settings {
   margin-top: 20px;
+  width: 250px;
 }
 
 .settings {
