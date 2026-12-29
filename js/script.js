@@ -467,3 +467,33 @@ function addShowFunctional() {
 }
 
 addShowFunctional();
+
+/*-------------------------------------------------------------------------------------------
+-----------------------------------------TOGGLE PANNELS---------------------------------------
+-------------------------------------------------------------------------------------------*/
+
+function addTogglePanelsFunctional() {
+  const cart = document.querySelector(".cart");
+  const headerCart = document.querySelector(".header__cart");
+  cart.addEventListener("click", function (e) {
+    if (e.target.closest(".cart__close")) {
+      cart.classList.add("closed");
+    }
+  });
+  headerCart.addEventListener("click", function (e) {
+    cart.style.display = "block";
+    requestAnimationFrame(() => {
+      cart.classList.remove("closed");
+    });
+  });
+
+  cart.addEventListener("transitionend", function (e) {
+    console.log(1);
+
+    if (cart.classList.contains("closed")) {
+      cart.style.display = "none";
+    }
+  });
+}
+
+addTogglePanelsFunctional();
