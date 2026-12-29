@@ -14,6 +14,8 @@ addThemeFunctional();
 
 document.addEventListener("DOMContentLoaded", function (e) {
   getCartFromLocalStorage();
+  getTheme();
+  checkCookiePermission();
 });
 
 /*-------------------------------------------------------------------------------------------
@@ -27,8 +29,28 @@ function cookieButtons() {
   buttons.forEach((cookieButton) => {
     cookieButton.addEventListener("click", function (e) {
       cookie.classList.add("close");
+      if (e.target.closest(".cookie__button-reject")) {
+        document.cookie = "permission=no";
+      } else {
+        document.cookie = "permission=yes";
+      }
     });
   });
+}
+
+function checkCookiePermission() {
+  if (getCookie("permission")) {
+    document.querySelector(".cookie").classList.add("close");
+  }
+}
+
+function getCookie(name) {
+  for (const entryStr of document.cookie.split("; ")) {
+    const [entryName, entryValue] = entryStr.split("=");
+    if (decodeURIComponent(entryName) === name) {
+      return entryValue;
+    }
+  }
 }
 
 /*-------------------------------------------------------------------------------------------
@@ -408,9 +430,20 @@ function addThemeFunctional() {
     switcher.addEventListener("click", function (e) {
       if (e.target.closest(".fa-sun")) {
         document.documentElement.classList.add("light-theme");
+        localStorage.setItem("theme", "light");
       } else if (e.target.closest(".fa-moon")) {
         document.documentElement.classList.remove("light-theme");
+        localStorage.setItem("theme", "dark");
       }
     });
   });
+}
+
+function getTheme() {
+  const theme = localStorage.getItem("theme");
+  if (theme === "light") {
+    document.documentElement.classList.add("light-theme");
+  } else {
+    document.documentElement.classList.remove("light-theme");
+  }
 }
